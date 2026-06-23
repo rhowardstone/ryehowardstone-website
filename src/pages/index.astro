@@ -16,6 +16,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
         <a href="#research">Research</a>
         <a href="#systems">Systems</a>
         <a href="#contact">Contact</a>
+        <a href="#book">Book a call</a>
       </nav>
     </header>
 
@@ -132,13 +133,14 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
       <div class="contact-intro">
         <p class="eyebrow">Contact</p>
         <h2>Interested in evidence systems, research software, or AI-assisted analysis?</h2>
-        <p class="dek">Send a note and it lands in my inbox — no need to dig up an email address.</p>
+        <p class="dek">Send a note and it lands in my inbox — no need to dig up an email address. Prefer to talk? <a href="#book">Book a 30-minute call</a> below.</p>
         <div class="contact-links">
           <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
           <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
         </div>
       </div>
 
+      <div class="contact-actions">
       <form
         name="contact"
         method="POST"
@@ -165,8 +167,78 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
         </div>
         <button type="submit"><Mail size={18} aria-hidden="true" /> Send message</button>
       </form>
+        <div id="contact-success" class="contact-success" hidden role="status" aria-live="polite">
+          <div class="check" aria-hidden="true">✓</div>
+          <div>
+            <p><strong>Message sent.</strong> Thanks — I'll reply to the email you gave.</p>
+            <button type="button" class="send-another" id="send-another">Send another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="section-block book-section">
+      <div class="section-heading">
+        <p class="eyebrow">Book a call</p>
+        <h2>Prefer to talk? Grab a 30-minute slot.</h2>
+      </div>
+      <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+      <div
+        class="calendly-inline-widget"
+        data-url="https://calendly.com/rhowardstone/30min?hide_gdpr_banner=1&background_color=f7f3eb&text_color=171917&primary_color=1d6b56"
+        style="min-width:320px;height:680px;"
+      >
+        <noscript>
+          <a href="https://calendly.com/rhowardstone/30min" target="_blank" rel="noreferrer">Book a 30-minute call on Calendly</a>
+        </noscript>
+      </div>
     </section>
   </main>
+  <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
+  <script is:inline>
+    (() => {
+      const form = document.querySelector(".contact-form");
+      if (!form) return;
+      const success = document.getElementById("contact-success");
+      const btn = form.querySelector('button[type="submit"]');
+      const again = document.getElementById("send-another");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        try {
+          const body = new URLSearchParams(new FormData(form)).toString();
+          const r = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body,
+          });
+          if (!r.ok) throw new Error("status " + r.status);
+          form.reset();
+          form.hidden = true;
+          success.hidden = false;
+          success.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        } catch (err) {
+          btn.disabled = false;
+          btn.innerHTML = original;
+          let m = form.querySelector(".form-error");
+          if (!m) {
+            m = document.createElement("p");
+            m.className = "form-error";
+            form.appendChild(m);
+          }
+          m.textContent = "Something went wrong — please try again in a moment.";
+        }
+      });
+      again?.addEventListener("click", () => {
+        success.hidden = true;
+        form.hidden = false;
+        btn.disabled = false;
+        form.querySelector("input, textarea")?.focus();
+      });
+    })();
+  </script>
 </BaseLayout>
 
 <style is:global>
@@ -718,6 +790,80 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     background: rgba(29, 107, 86, 0.08);
     color: #234c40;
     font-weight: 700;
+  }
+
+  .contact-intro .dek a {
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .book-section .calendly-inline-widget {
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .contact-form[hidden],
+  .contact-success[hidden] {
+    display: none;
+  }
+
+  .contact-success {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid var(--green);
+    border-left: 5px solid var(--green);
+    background: rgba(29, 107, 86, 0.08);
+    animation: contact-pop 0.45s ease;
+  }
+
+  .contact-success .check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .contact-success p {
+    margin: 0 0 10px;
+    color: #234c40;
+  }
+
+  .send-another {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .form-error {
+    margin: 6px 0 0;
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  @keyframes contact-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   @media (max-width: 900px) {
