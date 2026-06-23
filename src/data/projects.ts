@@ -7,6 +7,7 @@ export type Project = {
   links: { label: string; href: string }[];
   accent: "green" | "rust" | "blue" | "violet" | "ink";
   image?: { src: string; alt: string };
+  badge?: string;
 };
 
 export const featuredProjects: Project[] = [
@@ -42,6 +43,7 @@ export const featuredProjects: Project[] = [
       { label: "Repository", href: "https://github.com/rhowardstone/organoid-protocol-atlas" },
     ],
     accent: "rust",
+    badge: "In progress",
     image: {
       src: "/shots/organoid-protocol-atlas.jpg",
       alt: "Organoid Protocol Atlas: 582 papers turned into queryable, DOI-grounded protocol records",

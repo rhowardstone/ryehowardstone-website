@@ -8,7 +8,8 @@ const { project, featured = false } = Astro.props as {
 };
 ---
 
-<article class:list={["project-card", `accent-${project.accent}`, { featured }]}>
+<article class:list={["project-card", "reveal", `accent-${project.accent}`, { featured }]}>
+  {project.badge && <span class="ribbon">{project.badge}</span>}
   {project.image && (
     <figure class="card-shot">
       <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />

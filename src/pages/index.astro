@@ -8,6 +8,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
 ---
 
 <BaseLayout>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <main>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Rye Howard-Stone home">RHS</a>
@@ -21,9 +22,14 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-particles" aria-hidden="true"></canvas>
       <div class="hero-copy">
+        <img class="hero-portrait" src="/rye.jpg" alt="Portrait of Rye Howard-Stone" width="76" height="76" loading="eager" decoding="async" />
         <p class="eyebrow">Computational scientist · AI engineer · Bioinformatics PhD</p>
-        <h1 id="hero-title">Rye Howard-Stone builds evidence-grade AI and data systems for large, messy corpora.</h1>
+        <h1 id="hero-title">
+          <span class="h1-name">Rye Howard-Stone</span>
+          <span class="h1-rest">builds evidence-grade AI and data systems for large, messy corpora.</span>
+        </h1>
         <p class="dek">
           I build systems for data that is too large, noisy, or high-stakes to reason through by hand — public records, scientific literature, microbiome genomes, sequencing reads — turning it into searchable, auditable software and plain-English insight.
         </p>
@@ -44,6 +50,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
         <div class="console-bar">
           <span></span><span></span><span></span>
           <strong>evidence-system.pipeline</strong>
+          <span class="cursor" aria-hidden="true"></span>
         </div>
         <div class="pipeline">
           <div>
@@ -71,7 +78,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </section>
 
     <section id="work" class="section-block">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <p class="eyebrow">Large works</p>
         <h2>Systems that make difficult evidence usable.</h2>
       </div>
@@ -81,14 +88,14 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </section>
 
     <section id="research" class="research-section">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <p class="eyebrow">Research software</p>
         <h2>Bioinformatics roots, generalist software reach.</h2>
       </div>
       <div class="research-layout">
         <div class="paper-list">
           {publications.map((paper) => (
-            <a href={paper.href} target="_blank" rel="noreferrer" class="paper">
+            <a href={paper.href} target="_blank" rel="noreferrer" class="paper reveal">
               <BookOpen size={18} aria-hidden="true" />
               <span>
                 <strong>{paper.title}</strong>
@@ -108,7 +115,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </section>
 
     <section id="systems" class="section-block">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <p class="eyebrow">Tools and experiments</p>
         <h2>Interfaces for exploring, testing, and running AI locally.</h2>
       </div>
@@ -123,9 +130,9 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
         <h2 id="principles-title">Provenance first. Claims after evidence.</h2>
       </div>
       <ul>
-        <li>Every useful AI workflow needs citations, intermediate artifacts, and failure modes.</li>
-        <li>Every corpus needs normalization before insight: names, entities, sequences, documents, or protocols.</li>
-        <li>Every public system should let users verify where a claim came from.</li>
+        <li class="reveal">Every useful AI workflow needs citations, intermediate artifacts, and failure modes.</li>
+        <li class="reveal">Every corpus needs normalization before insight: names, entities, sequences, documents, or protocols.</li>
+        <li class="reveal">Every public system should let users verify where a claim came from.</li>
       </ul>
     </section>
 
@@ -133,7 +140,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
       <div class="contact-intro">
         <p class="eyebrow">Contact</p>
         <h2>Interested in evidence systems, research software, or AI-assisted analysis?</h2>
-        <p class="dek">Send a note and it lands in my inbox — no need to dig up an email address. Prefer to talk? <a href="#book">Book a 30-minute call</a> below.</p>
+        <p class="dek">Send me a message. Prefer to talk? <a href="#book">Book a call</a> below.</p>
         <div class="contact-links">
           <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
           <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
@@ -178,7 +185,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </section>
 
     <section id="book" class="section-block book-section">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <p class="eyebrow">Book a call</p>
         <h2>Prefer to talk? Grab a 30-minute slot.</h2>
       </div>
@@ -194,6 +201,153 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
       </div>
     </section>
   </main>
+  <script is:inline>
+    (() => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Reading-progress bar
+      const bar = document.querySelector(".scroll-progress span");
+      if (bar) {
+        const onScroll = () => {
+          const el = document.documentElement;
+          const max = el.scrollHeight - el.clientHeight;
+          bar.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + "%";
+        };
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("resize", onScroll);
+        onScroll();
+      }
+
+      // Scroll-reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if (reduce) {
+        reveals.forEach((el) => el.classList.add("in"));
+      } else if (reveals.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // Scrollspy — highlight the nav link for the section in view
+      const links = [...document.querySelectorAll(".site-header nav a")];
+      const map = new Map();
+      links.forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        if (href.startsWith("#")) map.set(href.slice(1), a);
+      });
+      const sections = [...map.keys()]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      if (sections.length) {
+        const visible = new Set();
+        const spy = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) visible.add(e.target.id);
+              else visible.delete(e.target.id);
+            });
+            let activeId = null;
+            for (const s of sections) {
+              if (visible.has(s.id)) {
+                activeId = s.id;
+                break;
+              }
+            }
+            links.forEach((a) => a.classList.toggle("active", map.get(activeId) === a));
+          },
+          { rootMargin: "-45% 0px -50% 0px" }
+        );
+        sections.forEach((s) => spy.observe(s));
+      }
+
+      // Hero constellation particles
+      const canvas = document.querySelector(".hero-particles");
+      if (canvas && !reduce) {
+        const ctx = canvas.getContext("2d");
+        const hero = canvas.parentElement;
+        let w, h, dpr, pts, raf = null;
+        const count = () => Math.min(54, Math.round(innerWidth / 26));
+        const size = () => {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = hero.clientWidth;
+          h = hero.clientHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        const init = () => {
+          pts = Array.from({ length: count() }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: Math.random() * 1.6 + 0.6,
+          }));
+        };
+        const step = () => {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of pts) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+          }
+          ctx.lineWidth = 1;
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const dx = pts[i].x - pts[j].x;
+              const dy = pts[i].y - pts[j].y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < 14400) {
+                ctx.strokeStyle = "rgba(29,107,86," + (0.12 * (1 - d2 / 14400)).toFixed(3) + ")";
+                ctx.beginPath();
+                ctx.moveTo(pts[i].x, pts[i].y);
+                ctx.lineTo(pts[j].x, pts[j].y);
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.fillStyle = "rgba(23,25,23,0.28)";
+          for (const p of pts) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          raf = requestAnimationFrame(step);
+        };
+        const run = () => {
+          if (raf) return;
+          step();
+        };
+        const stop = () => {
+          cancelAnimationFrame(raf);
+          raf = null;
+        };
+        size();
+        init();
+        run();
+        addEventListener("resize", () => {
+          size();
+          init();
+        });
+        new IntersectionObserver(
+          (es) => es.forEach((e) => (e.isIntersecting ? run() : stop())),
+          { threshold: 0 }
+        ).observe(hero);
+      }
+    })();
+  </script>
   <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
   <script is:inline>
     (() => {
@@ -932,6 +1086,215 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
 
     .project-card {
       padding: 20px;
+    }
+  }
+
+  /* ---------- headline tiers ---------- */
+  .h1-name {
+    display: block;
+  }
+
+  .h1-rest {
+    display: block;
+    margin-top: 0.34em;
+    font-size: clamp(1.7rem, 3.3vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: #2c2f29;
+  }
+
+  /* ---------- reading progress ---------- */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .scroll-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--rust));
+  }
+
+  /* ---------- hero portrait + particles ---------- */
+  .hero {
+    position: relative;
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-copy,
+  .hero .console-panel {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-portrait {
+    display: block;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--line), 0 12px 26px rgba(34, 28, 18, 0.18);
+  }
+
+  /* ---------- console animation ---------- */
+  .console-bar .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    margin-left: 3px;
+    background: #82c5a5;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+
+  .console-bar span:nth-child(3) {
+    animation: dotpulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes dotpulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(92, 163, 106, 0); }
+    50% { box-shadow: 0 0 0 4px rgba(92, 163, 106, 0.22); }
+  }
+
+  .pipeline div {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rowin 0.5s ease forwards;
+  }
+
+  .pipeline div:nth-child(1) { animation-delay: 0.15s; }
+  .pipeline div:nth-child(2) { animation-delay: 0.3s; }
+  .pipeline div:nth-child(3) { animation-delay: 0.45s; }
+  .pipeline div:nth-child(4) { animation-delay: 0.6s; }
+
+  @keyframes rowin {
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- scroll reveal ---------- */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  html.js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- nav underline + active section ---------- */
+  nav a {
+    position: relative;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  nav a:hover::after,
+  nav a.active::after {
+    transform: scaleX(1);
+  }
+
+  nav a.active {
+    color: var(--ink);
+  }
+
+  /* ---------- card hover ---------- */
+  .project-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 44px rgba(34, 28, 18, 0.13);
+    border-color: color-mix(in srgb, var(--accent, var(--green)), transparent 45%);
+  }
+
+  .card-shot img {
+    transition: transform 0.45s ease;
+  }
+
+  .project-card:hover .card-shot img {
+    transform: scale(1.045);
+  }
+
+  /* ---------- in-progress ribbon ---------- */
+  .project-card .ribbon {
+    position: absolute;
+    top: 16px;
+    right: -34px;
+    z-index: 2;
+    transform: rotate(45deg);
+    padding: 5px 40px;
+    background: var(--rust);
+    color: var(--paper);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(34, 28, 18, 0.22);
+  }
+
+  .project-card {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .pipeline div {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .console-bar .cursor,
+    .console-bar span:nth-child(3) {
+      animation: none;
+    }
+
+    .project-card:hover {
+      transform: none;
+    }
+
+    .project-card:hover .card-shot img {
+      transform: none;
     }
   }
 </style>
