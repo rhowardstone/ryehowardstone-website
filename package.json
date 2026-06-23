@@ -1,0 +1,16 @@
+{
+  "name": "ryehowardstone-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@lucide/astro": "^1.21.0",
+    "astro": "^5.15.0"
+  }
+}

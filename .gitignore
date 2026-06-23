@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+.npm-cache/
+
+# build output
+dist/
+.astro/
+
+# private planning artifacts (research map + resume with contact details)
+docs/
+
+# os / editor
+.DS_Store
+*.log

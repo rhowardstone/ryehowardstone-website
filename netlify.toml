@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "https://www.ryehowardstone.com/*"
+  to = "https://ryehowardstone.com/:splat"
+  status = 301
+  force = true
+

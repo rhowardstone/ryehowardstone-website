@@ -1,0 +1,150 @@
+export type Project = {
+  title: string;
+  eyebrow: string;
+  description: string;
+  impact: string;
+  stack: string[];
+  links: { label: string; href: string }[];
+  accent: "green" | "rust" | "blue" | "violet" | "ink";
+  image?: { src: string; alt: string };
+};
+
+export const featuredProjects: Project[] = [
+  {
+    title: "CaseStack / Epstein Data",
+    eyebrow: "Public-record evidence systems",
+    description:
+      "Searchable, entity-linked, citation-backed databases for massive public document dumps, built from OCR, redaction analysis, full-text search, image extraction, transcripts, and knowledge graphs.",
+    impact:
+      "1.4M+ documents, 2.9M+ pages, 180+ reports, PII-redacted database releases, and a public interface used for investigation and verification.",
+    stack: ["Python", "SQLite/FTS5", "Datasette", "OCR", "NLP", "LLM workflows"],
+    links: [
+      { label: "epstein-data.com", href: "https://epstein-data.com/" },
+      { label: "CaseStack", href: "https://casestack.ryehowardstone.com/" },
+      { label: "Data exports", href: "https://github.com/rhowardstone/Epstein-research-data" },
+    ],
+    accent: "green",
+    image: {
+      src: "/shots/epstein-data.jpg",
+      alt: "The epstein-data.com research database: plain-English AI search across ~1.4M DOJ documents",
+    },
+  },
+  {
+    title: "Organoid Protocol Atlas",
+    eyebrow: "Scientific literature extraction",
+    description:
+      "Evidence-grounded extraction of organoid culture protocols into structured records, preserving verbatim quotes, DOI provenance, grounding status, and protocol uncertainty.",
+    impact:
+      "582 papers, 25 organoid types, 5,458 grounded reagent records, KGX export, and a Datasette analytics API with dozens of protocol-intelligence endpoints.",
+    stack: ["Python", "Datasette", "Local LLMs", "Vision models", "KGX", "Biolink"],
+    links: [
+      { label: "Live atlas", href: "https://organoid-protocol-atlas.onrender.com/" },
+      { label: "Repository", href: "https://github.com/rhowardstone/organoid-protocol-atlas" },
+    ],
+    accent: "rust",
+    image: {
+      src: "/shots/organoid-protocol-atlas.jpg",
+      alt: "Organoid Protocol Atlas: 582 papers turned into queryable, DOI-grounded protocol records",
+    },
+  },
+  {
+    title: "AmpliconHunter / MHASS",
+    eyebrow: "Bioinformatics research software",
+    description:
+      "High-performance microbiome tools for in silico PCR, degenerate primer search, and realistic PacBio HiFi amplicon sequencing simulation.",
+    impact:
+      "AmpliconHunter2 is a SIMD-accelerated C rewrite, 5.9× faster than the original, scaling in silico PCR to ~2.4M-genome databases (ICCABS).",
+    stack: ["C", "AVX2", "Python", "Hyperscan", "Biopython", "R"],
+    links: [
+      { label: "ah2.engr.uconn.edu", href: "https://ah2.engr.uconn.edu/" },
+      { label: "AmpliconHunter2", href: "https://github.com/rhowardstone/AmpliconHunter2" },
+      { label: "MHASS", href: "https://github.com/rhowardstone/MHASS" },
+    ],
+    accent: "blue",
+    image: {
+      src: "/shots/ampliconhunter.jpg",
+      alt: "AmpliconHunter v2 web interface for in silico PCR across massive genome databases",
+    },
+  },
+  {
+    title: "Claude-Code-Scientist",
+    eyebrow: "AI research-agent workflows",
+    description:
+      "A semi-autonomous research system for Claude Code with literature search, provenance tracking, evidence extraction, LaTeX synthesis, peer review, experiments, and self-improvement loops.",
+    impact:
+      "24 skills, specialized subagents, validation hooks, literature APIs, peer-review gates, and session artifacts designed for auditable scientific work.",
+    stack: ["Claude Code", "Python", "MCP", "OpenAlex", "PubMed", "Semantic Scholar"],
+    links: [
+      { label: "Repository", href: "https://github.com/rhowardstone/Claude-Code-Scientist" },
+    ],
+    accent: "violet",
+    image: {
+      src: "/shots/claude-code-scientist.jpg",
+      alt: "A claude-code-scientist research session: staged skills and a three-reviewer peer-review pass",
+    },
+  },
+];
+
+export const additionalProjects: Project[] = [
+  {
+    title: "pointcloud-atlas",
+    eyebrow: "WebGL corpus exploration",
+    description:
+      "A dataset-agnostic deck.gl viewer for embedding clouds with binary buffers, lasso selection, filters, hover cards, thumbnails, and shareable state.",
+    impact: "Runs in production at 1.3M+ points and 2.4M+ edges, without forcing each dataset into a bespoke UI.",
+    stack: ["WebGL", "deck.gl", "JavaScript", "Binary data"],
+    links: [{ label: "Repository", href: "https://github.com/rhowardstone/pointcloud-atlas" }],
+    accent: "ink",
+    image: {
+      src: "/shots/pointcloud-atlas.png",
+      alt: "pointcloud-atlas: a deck.gl viewer rendering a million-point embedding cloud",
+    },
+  },
+  {
+    title: "testScout / aTSR",
+    eyebrow: "AI-assisted software testing",
+    description:
+      "Natural-language visual end-to-end testing and Claude Code skills for coverage-driven test-suite refinement, mutation testing, and property-based testing.",
+    impact: "AI workflows that keep audit trails and deterministic tooling in the loop.",
+    stack: ["Python", "Playwright", "Vision models", "Mutation testing"],
+    links: [
+      { label: "testScout", href: "https://github.com/rhowardstone/testScout" },
+      { label: "aTSR", href: "https://github.com/rhowardstone/aTSR" },
+    ],
+    accent: "green",
+  },
+  {
+    title: "qwen-local",
+    eyebrow: "Local AI tooling",
+    description:
+      "One script to run Qwen3 locally with Ollama, a browser chat UI, and optional Claude Code integration through a local API endpoint.",
+    impact: "Practical local-model setup for offline experimentation and lower-cost AI workflows.",
+    stack: ["Shell", "Ollama", "HTML", "Local LLMs"],
+    links: [{ label: "Repository", href: "https://github.com/rhowardstone/qwen-local" }],
+    accent: "rust",
+  },
+];
+
+export const publications = [
+  {
+    title: "Cecal microbiome transplantation without antibiotic preconditioning standardizes murine microbiomes",
+    venue: "Frontiers in Microbiology, 2025",
+    href: "https://doi.org/10.3389/fmicb.2025.1632210",
+  },
+  {
+    title: "MHASS: Microbiome HiFi Amplicon Sequencing Simulator",
+    venue: "Bioinformatics, 2025",
+    href: "https://doi.org/10.1093/bioinformatics/btaf656",
+  },
+  {
+    title: "AmpliconHunter: A Scalable Tool for PCR Amplicon Prediction from Microbiome Samples",
+    venue: "ICCABS / Springer LNCS, 2026",
+    href: "https://doi.org/10.1007/978-3-032-02489-3_25",
+  },
+  {
+    title: "AmpliconHunter2: a SIMD-Accelerated In-Silico PCR Engine",
+    venue: "arXiv, 2025",
+    href: "https://arxiv.org/abs/2511.00170",
+  },
+];
+

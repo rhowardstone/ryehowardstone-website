@@ -1,0 +1,36 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import type { Project } from "../data/projects";
+
+const { project, featured = false } = Astro.props as {
+  project: Project;
+  featured?: boolean;
+};
+---
+
+<article class:list={["project-card", `accent-${project.accent}`, { featured }]}>
+  {project.image && (
+    <figure class="card-shot">
+      <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+    </figure>
+  )}
+  <div class="project-topline">
+    <span>{project.eyebrow}</span>
+    <span class="rule"></span>
+  </div>
+  <h3>{project.title}</h3>
+  <p class="description">{project.description}</p>
+  <p class="impact">{project.impact}</p>
+  <div class="stack" aria-label={`Technology stack for ${project.title}`}>
+    {project.stack.map((item) => <span>{item}</span>)}
+  </div>
+  <div class="links">
+    {project.links.map((link) => (
+      <a href={link.href} target="_blank" rel="noreferrer">
+        {link.label}
+        <ArrowUpRight size={15} stroke-width={2} aria-hidden="true" />
+      </a>
+    ))}
+  </div>
+</article>
+

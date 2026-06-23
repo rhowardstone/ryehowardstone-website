@@ -1,0 +1,726 @@
+---
+import { ArrowUpRight, BookOpen, GraduationCap, Mail, Network, Search, ShieldCheck, Sparkles } from "@lucide/astro";
+import Github from "../components/IconGithub.astro";
+import Linkedin from "../components/IconLinkedin.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { additionalProjects, featuredProjects, publications } from "../data/projects";
+---
+
+<BaseLayout>
+  <main>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Rye Howard-Stone home">RHS</a>
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#systems">Systems</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Computational scientist · AI engineer · Bioinformatics PhD</p>
+        <h1 id="hero-title">Rye Howard-Stone builds evidence-grade AI and data systems for large, messy corpora.</h1>
+        <p class="dek">
+          I build systems for data that is too large, noisy, or high-stakes to reason through by hand — public records, scientific literature, microbiome genomes, sequencing reads — turning it into searchable, auditable software and plain-English insight.
+        </p>
+        <div class="hero-links">
+          <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer">
+            <Github size={18} aria-hidden="true" /> GitHub
+          </a>
+          <a href="https://scholar.google.com/citations?user=DfJonAwAAAAJ" target="_blank" rel="noreferrer">
+            <GraduationCap size={18} aria-hidden="true" /> Scholar
+          </a>
+          <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer">
+            <Linkedin size={18} aria-hidden="true" /> LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="console-panel" aria-label="Representative systems pipeline">
+        <div class="console-bar">
+          <span></span><span></span><span></span>
+          <strong>evidence-system.pipeline</strong>
+        </div>
+        <div class="pipeline">
+          <div>
+            <Search size={20} aria-hidden="true" />
+            <span>ingest</span>
+            <small>PDFs · papers · genomes · reads</small>
+          </div>
+          <div>
+            <Sparkles size={20} aria-hidden="true" />
+            <span>extract</span>
+            <small>OCR · entities · quotes · signals</small>
+          </div>
+          <div>
+            <Network size={20} aria-hidden="true" />
+            <span>connect</span>
+            <small>FTS5 · graphs · embeddings · provenance</small>
+          </div>
+          <div>
+            <ShieldCheck size={20} aria-hidden="true" />
+            <span>publish</span>
+            <small>reports · APIs · tools · audit trails</small>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div><strong>1.4M+</strong><span>documents indexed</span></div>
+          <div><strong>2.9M+</strong><span>pages processed</span></div>
+          <div><strong>582</strong><span>papers structured</span></div>
+          <div><strong>24</strong><span>agent skills</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Large works</p>
+        <h2>Systems that make difficult evidence usable.</h2>
+      </div>
+      <div class="featured-grid">
+        {featuredProjects.map((project) => <ProjectCard project={project} featured />)}
+      </div>
+    </section>
+
+    <section id="research" class="research-section">
+      <div class="section-heading">
+        <p class="eyebrow">Research software</p>
+        <h2>Bioinformatics roots, generalist software reach.</h2>
+      </div>
+      <div class="research-layout">
+        <div class="paper-list">
+          {publications.map((paper) => (
+            <a href={paper.href} target="_blank" rel="noreferrer" class="paper">
+              <BookOpen size={18} aria-hidden="true" />
+              <span>
+                <strong>{paper.title}</strong>
+                <small>{paper.venue}</small>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <div class="research-note">
+          <p>
+            The research work centers on high-resolution microbiome profiling: long-read amplicon sequencing, realistic simulation, scalable primer search, and statistical analysis of noisy biological datasets.
+          </p>
+          <a href="https://github.com/rhowardstone/rhowardstone/blob/main/Resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems" class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Tools and experiments</p>
+        <h2>Interfaces for exploring, testing, and running AI locally.</h2>
+      </div>
+      <div class="compact-grid">
+        {additionalProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section class="principles" aria-labelledby="principles-title">
+      <div>
+        <p class="eyebrow">Throughline</p>
+        <h2 id="principles-title">Provenance first. Claims after evidence.</h2>
+      </div>
+      <ul>
+        <li>Every useful AI workflow needs citations, intermediate artifacts, and failure modes.</li>
+        <li>Every corpus needs normalization before insight: names, entities, sequences, documents, or protocols.</li>
+        <li>Every public system should let users verify where a claim came from.</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Interested in evidence systems, research software, or AI-assisted analysis?</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:rhowardstone@gmail.com"><Mail size={18} aria-hidden="true" /> Email</a>
+        <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
+        <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --paper: #f7f3eb;
+    --paper-2: #ede7dc;
+    --ink: #171917;
+    --muted: #5e625b;
+    --line: #d6cdbc;
+    --green: #1d6b56;
+    --rust: #a84e2c;
+    --blue: #315f8c;
+    --violet: #6b4b8e;
+    --shadow: 0 24px 70px rgba(34, 28, 18, 0.13);
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background:
+      linear-gradient(90deg, rgba(23, 25, 23, 0.04) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(0deg, rgba(23, 25, 23, 0.035) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--paper);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  main {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wordmark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  nav a:hover,
+  .hero-links a:hover,
+  .links a:hover,
+  .paper:hover,
+  .contact-links a:hover {
+    color: var(--green);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.78fr);
+    gap: 52px;
+    align-items: center;
+    padding: 40px 0 56px;
+  }
+
+  .eyebrow {
+    margin: 0 0 14px;
+    color: var(--rust);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1 {
+    max-width: 870px;
+    margin-bottom: 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.9rem, 6vw, 5.4rem);
+    line-height: 0.94;
+    letter-spacing: 0;
+  }
+
+  .dek {
+    max-width: 720px;
+    color: #383b35;
+    font-size: clamp(1.1rem, 2vw, 1.42rem);
+    line-height: 1.48;
+  }
+
+  .hero-links,
+  .contact-links,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-links {
+    margin-top: 32px;
+  }
+
+  .hero-links a,
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.34);
+    font-weight: 700;
+  }
+
+  .console-panel {
+    border: 1px solid #1f241f;
+    background: #191c18;
+    color: #f4efe5;
+    box-shadow: var(--shadow);
+  }
+
+  .console-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #c9d2c4;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 0.78rem;
+  }
+
+  .console-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c9603a;
+  }
+
+  .console-bar span:nth-child(2) {
+    background: #d9a743;
+  }
+
+  .console-bar span:nth-child(3) {
+    background: #5ca36a;
+    margin-right: 8px;
+  }
+
+  .pipeline {
+    display: grid;
+    gap: 0;
+    padding: 20px;
+  }
+
+  .pipeline div {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 12px;
+    padding: 15px 0 17px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .pipeline div:last-child {
+    border-bottom: 0;
+  }
+
+  .pipeline svg {
+    color: #82c5a5;
+    grid-row: span 2;
+    margin-top: 2px;
+  }
+
+  .pipeline span {
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .pipeline small,
+  .metrics-grid span {
+    color: #b8bcae;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .metrics-grid div {
+    padding: 18px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .metrics-grid div:nth-child(even) {
+    border-right: 0;
+  }
+
+  .metrics-grid div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .metrics-grid strong {
+    display: block;
+    color: #f7f3eb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.1rem;
+    line-height: 1;
+  }
+
+  .metrics-grid span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+
+  .section-block,
+  .research-section,
+  .principles,
+  .contact-section {
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.32fr) 1fr;
+    gap: 28px;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    max-width: 790px;
+    margin-bottom: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .compact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  .project-card.featured {
+    min-height: 430px;
+  }
+
+  .card-shot {
+    margin: -24px -24px 22px -19px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-2);
+  }
+
+  .card-shot img {
+    display: block;
+    width: 100%;
+    height: 188px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .project-card.featured .card-shot img {
+    height: 226px;
+  }
+
+  .project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--accent, var(--green));
+  }
+
+  .accent-green {
+    --accent: var(--green);
+  }
+
+  .accent-rust {
+    --accent: var(--rust);
+  }
+
+  .accent-blue {
+    --accent: var(--blue);
+  }
+
+  .accent-violet {
+    --accent: var(--violet);
+  }
+
+  .accent-ink {
+    --accent: var(--ink);
+  }
+
+  .project-topline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-topline .rule {
+    height: 1px;
+    flex: 1;
+    background: color-mix(in srgb, var(--accent), transparent 55%);
+  }
+
+  h3 {
+    margin: 28px 0 16px;
+    font-size: clamp(1.42rem, 2.3vw, 2.1rem);
+    line-height: 1.03;
+    letter-spacing: 0;
+  }
+
+  .description,
+  .impact {
+    color: #343831;
+    line-height: 1.58;
+  }
+
+  .impact {
+    font-weight: 700;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .stack span {
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: rgba(247, 243, 235, 0.72);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .links {
+    margin-top: 18px;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 800;
+    color: #242822;
+  }
+
+  .research-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 18px;
+  }
+
+  .paper-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .paper {
+    display: grid;
+    grid-template-columns: 26px 1fr 20px;
+    gap: 12px;
+    align-items: start;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .paper strong,
+  .paper small {
+    display: block;
+  }
+
+  .paper strong {
+    line-height: 1.28;
+  }
+
+  .paper small {
+    margin-top: 7px;
+    color: var(--muted);
+  }
+
+  .research-note {
+    padding: 24px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    line-height: 1.58;
+  }
+
+  .research-note a {
+    display: inline-flex;
+    margin-top: 18px;
+    color: #9fd1b7;
+    font-weight: 800;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 44px;
+  }
+
+  .principles ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principles li {
+    padding: 18px 0 18px 22px;
+    border-bottom: 1px solid var(--line);
+    border-left: 5px solid var(--green);
+    color: #30342e;
+    font-size: 1.08rem;
+    line-height: 1.45;
+  }
+
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 34px;
+    align-items: center;
+    padding-bottom: 96px;
+  }
+
+  @media (max-width: 900px) {
+    main {
+      width: min(100% - 24px, 720px);
+    }
+
+    .site-header {
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px 16px;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-top: 44px;
+      gap: 32px;
+    }
+
+    h1 {
+      font-size: clamp(3.05rem, 14vw, 5.8rem);
+    }
+
+    .section-heading,
+    .research-layout,
+    .principles,
+    .contact-section {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-grid,
+    .compact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card,
+    .project-card.featured {
+      min-height: 0;
+    }
+
+    .contact-section {
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-header {
+      display: grid;
+    }
+
+    nav {
+      justify-content: start;
+    }
+
+    .hero-links a,
+    .contact-links a {
+      flex: 1 1 130px;
+      justify-content: center;
+    }
+
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .metrics-grid div,
+    .metrics-grid div:nth-child(even),
+    .metrics-grid div:nth-last-child(-n + 2) {
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metrics-grid div:last-child {
+      border-bottom: 0;
+    }
+
+    .project-card {
+      padding: 20px;
+    }
+  }
+</style>
+
