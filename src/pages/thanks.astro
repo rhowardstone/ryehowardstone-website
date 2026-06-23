@@ -1,0 +1,48 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Message sent — Rye Howard-Stone">
+  <main>
+    <section class="thanks">
+      <p class="eyebrow">Message sent</p>
+      <h1>Thanks — your note is on its way.</h1>
+      <p class="dek">I read everything that comes through and will reply to the email you gave.</p>
+      <a class="back" href="/">Back to the homepage <ArrowUpRight size={18} aria-hidden="true" /></a>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .thanks {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+  }
+
+  .thanks h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    margin: 14px 0 18px;
+  }
+
+  .thanks .dek {
+    max-width: 540px;
+    color: #383b35;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 28px;
+    font-weight: 800;
+    color: var(--green, #1d6b56);
+  }
+</style>
