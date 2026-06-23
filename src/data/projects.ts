@@ -16,7 +16,7 @@ export const featuredProjects: Project[] = [
     description:
       "Searchable, entity-linked, citation-backed databases for massive public document dumps, built from OCR, redaction analysis, full-text search, image extraction, transcripts, and knowledge graphs.",
     impact:
-      "1.4M+ documents, 2.9M+ pages, 180+ reports, PII-redacted database releases, and a public interface used for investigation and verification.",
+      "1.4M+ documents, 2.9M+ pages, 190+ reports, PII-redacted database releases, and a public interface used for investigation and verification.",
     stack: ["Python", "SQLite/FTS5", "Datasette", "OCR", "NLP", "LLM workflows"],
     links: [
       { label: "epstein-data.com", href: "https://epstein-data.com/" },
@@ -101,17 +101,21 @@ export const additionalProjects: Project[] = [
     },
   },
   {
-    title: "testScout / aTSR",
+    title: "testScout",
     eyebrow: "AI-assisted software testing",
     description:
-      "Natural-language visual end-to-end testing and Claude Code skills for coverage-driven test-suite refinement, mutation testing, and property-based testing.",
-    impact: "AI workflows that keep audit trails and deterministic tooling in the loop.",
-    stack: ["Python", "Playwright", "Vision models", "Mutation testing"],
+      "Natural-language, end-to-end web testing driven by AI vision. A Set-of-Marks approach targets stable element IDs instead of brittle CSS selectors, explores autonomously, and writes tests in plain English.",
+    impact: "Every run keeps an audit trail: screenshots, prompts, decisions, network, and console logs.",
+    stack: ["Python", "Playwright", "Vision models", "Set-of-Marks"],
     links: [
       { label: "testScout", href: "https://github.com/rhowardstone/testScout" },
       { label: "aTSR", href: "https://github.com/rhowardstone/aTSR" },
     ],
     accent: "green",
+    image: {
+      src: "/shots/testscout.png",
+      alt: "testScout: natural-language, AI-vision end-to-end web testing with stable element IDs",
+    },
   },
   {
     title: "qwen-local",
@@ -122,6 +126,10 @@ export const additionalProjects: Project[] = [
     stack: ["Shell", "Ollama", "HTML", "Local LLMs"],
     links: [{ label: "Repository", href: "https://github.com/rhowardstone/qwen-local" }],
     accent: "rust",
+    image: {
+      src: "/shots/qwen-local.jpg",
+      alt: "qwen-local's browser chat UI running Qwen3 against a local Ollama endpoint",
+    },
   },
 ];
 

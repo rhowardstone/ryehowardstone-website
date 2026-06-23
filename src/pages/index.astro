@@ -66,12 +66,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
             <small>reports · APIs · tools · audit trails</small>
           </div>
         </div>
-        <div class="metrics-grid">
-          <div><strong>1.4M+</strong><span>documents indexed</span></div>
-          <div><strong>2.9M+</strong><span>pages processed</span></div>
-          <div><strong>582</strong><span>papers structured</span></div>
-          <div><strong>24</strong><span>agent skills</span></div>
-        </div>
       </div>
     </section>
 
@@ -135,16 +129,54 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     </section>
 
     <section id="contact" class="contact-section">
-      <div>
+      <div class="contact-intro">
         <p class="eyebrow">Contact</p>
         <h2>Interested in evidence systems, research software, or AI-assisted analysis?</h2>
+        <p class="dek">Send a note and it lands in my inbox — no need to dig up an email address.</p>
+        <div class="contact-links">
+          <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
+          <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
+        </div>
       </div>
-      <div class="contact-links">
-        <a href="mailto:rhowardstone@gmail.com"><Mail size={18} aria-hidden="true" /> Email</a>
-        <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
-        <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
-      </div>
+
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        action="/?sent=1"
+        class="contact-form"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp">
+          <label>Leave this field empty: <input name="bot-field" /></label>
+        </p>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit"><Mail size={18} aria-hidden="true" /> Send message</button>
+      </form>
+      <p class="form-status" id="form-sent" hidden>
+        ✓ Thanks — your message is on its way. I'll reply to the address you gave.
+      </p>
     </section>
+
+    <script is:inline>
+      if (location.search.includes("sent=1")) {
+        document.querySelector(".contact-form")?.setAttribute("hidden", "");
+        document.getElementById("form-sent")?.removeAttribute("hidden");
+        document.getElementById("contact")?.scrollIntoView();
+      }
+    </script>
   </main>
 </BaseLayout>
 
@@ -358,43 +390,8 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     letter-spacing: 0;
   }
 
-  .pipeline small,
-  .metrics-grid span {
+  .pipeline small {
     color: #b8bcae;
-  }
-
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .metrics-grid div {
-    padding: 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .metrics-grid div:nth-child(even) {
-    border-right: 0;
-  }
-
-  .metrics-grid div:nth-last-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  .metrics-grid strong {
-    display: block;
-    color: #f7f3eb;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.1rem;
-    line-height: 1;
-  }
-
-  .metrics-grid span {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.88rem;
   }
 
   .section-block,
@@ -633,10 +630,97 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
 
   .contact-section {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 34px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
     padding-bottom: 96px;
+  }
+
+  .contact-intro .dek {
+    margin-top: 18px;
+    font-size: 1.05rem;
+  }
+
+  .contact-intro .contact-links {
+    margin-top: 24px;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .contact-form .field {
+    display: grid;
+    gap: 7px;
+  }
+
+  .contact-form label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font: inherit;
+    padding: 12px 14px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+
+  .contact-form button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    margin-top: 4px;
+    padding: 12px 22px;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .contact-form button:hover {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-status {
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--green);
+    border-left: 5px solid var(--green);
+    background: rgba(29, 107, 86, 0.08);
+    color: #234c40;
+    font-weight: 700;
   }
 
   @media (max-width: 900px) {
@@ -701,21 +785,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     .contact-links a {
       flex: 1 1 130px;
       justify-content: center;
-    }
-
-    .metrics-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .metrics-grid div,
-    .metrics-grid div:nth-child(even),
-    .metrics-grid div:nth-last-child(-n + 2) {
-      border-right: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .metrics-grid div:last-child {
-      border-bottom: 0;
     }
 
     .project-card {
