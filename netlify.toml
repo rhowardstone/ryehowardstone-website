@@ -11,3 +11,9 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://ryehowardstone.netlify.app/*"
+  to = "https://ryehowardstone.com/:splat"
+  status = 301
+  force = true
+
