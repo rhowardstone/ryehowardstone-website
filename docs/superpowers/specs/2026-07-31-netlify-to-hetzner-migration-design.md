@@ -217,6 +217,28 @@ Two supported paths for giving a client a system built here:
 
 Prices reflect the 15 June 2026 Hetzner increase and should be confirmed in the console at order time.
 
+## Execution notes (2026-08-03)
+
+Corrections discovered while building. The design above is left as written; this section records where reality differed.
+
+| Assumption | Reality |
+|---|---|
+| CPX22 in Ashburn, ~$23/mo | **No CPX22 in US.** Hetzner still uses CPX11/21/31 naming there. Built on **cpx11** (2 vCPU / 2 GB / 40 GB) at $20.49. Volume is $0.0767/GB, not ~$0.055. Actual total **$28.76/mo**. |
+| Origin cert first, nameservers last | **Impossible.** Cloudflare refuses to sign an origin certificate for a `pending` zone, reporting it as "not part of your account". Nameservers must move first. Made safe by importing the existing Netlify records as DNS-only, so the zone was inert at switchover. Net benefit: with Cloudflare authoritative, the Netlify→Hetzner switch became a record edit propagating in minutes rather than a 48-hour nameserver change. |
+| Cloudflare's DNS scan imports everything | **It missed `casestack`.** Only apex and `www` were imported. Added manually before cutover; had it gone unnoticed, CaseStack would have gone dark. |
+| `http2 on;` | nginx 1.25+ syntax. Ubuntu 24.04 ships **1.24**, which needs `listen 443 ssl http2;`. |
+| `try_files ... /404.html` | Neither site ships a 404 page, so every 404 became a **500** via redirect cycle. Now `=404`. |
+| Security headers inherit into locations | **They do not.** nginx discards all inherited `add_header` directives in any block declaring its own, so `Cache-Control` in `location /` silently removed HSTS et al. The snippet is now repeated per-location. |
+| Authenticated Origin Pulls closes the origin | **Unresolved — see below.** |
+
+### Open issue: Authenticated Origin Pulls
+
+Enabling `ssl_verify_client on` caused Cloudflare to receive 400s (~30s of downtime before revert), because Cloudflare presents no client certificate. The zone-level AOP setting reads `enabled: true` via the API, and 20 minutes of logging `$ssl_client_verify` on live traffic showed `verify=NONE` throughout.
+
+Confounding evidence: `epstein-data.com` reports AOP **disabled** yet runs `ssl_verify_client on` successfully, and its CA bundle is byte-identical (md5 `935eb8e2…`) to the one installed here. That inversion is unexplained and warrants a Cloudflare support ticket rather than further trial and error against a live site.
+
+**Compensating control implemented:** a catch-all `default_server` returning `444` for any unmatched Host. Without it, nginx falls back to the first server block, which would let anyone point their own Cloudflare zone at this origin IP and serve our content under their hostname. Combined with 443 being restricted to Cloudflare ranges at both the Hetzner cloud firewall and `ufw`, the residual gap AOP would close is narrow. `ssl_verify_client` remains `optional` via `snippets/verify-mode.conf`; flipping to `locked` is one command once AOP is understood.
+
 ## Acceptance criteria
 
 1. `https://ryehowardstone.com` and `https://casestack.ryehowardstone.com` serve from Hetzner with a valid public certificate and no mixed-content or console errors.
