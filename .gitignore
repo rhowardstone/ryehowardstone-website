@@ -7,7 +7,10 @@ dist/
 .astro/
 
 # private planning artifacts (research map + resume with contact details)
-docs/
+# docs/* rather than docs/ so specs and plans can be re-included below —
+# git cannot un-ignore a path whose parent directory is excluded.
+docs/*
+!docs/superpowers/
 
 # os / editor
 .DS_Store
