@@ -31,25 +31,6 @@ export const featuredProjects: Project[] = [
     },
   },
   {
-    title: "Organoid Protocol Atlas",
-    eyebrow: "Scientific literature extraction",
-    description:
-      "Evidence-grounded extraction of organoid culture protocols into structured records, preserving verbatim quotes, DOI provenance, grounding status, and protocol uncertainty.",
-    impact:
-      "582 papers, 25 organoid types, 5,458 grounded reagent records, KGX export, and a Datasette analytics API with dozens of protocol-intelligence endpoints.",
-    stack: ["Python", "Datasette", "Local LLMs", "Vision models", "KGX", "Biolink"],
-    links: [
-      { label: "Live atlas", href: "https://organoid-protocol-atlas.onrender.com/" },
-      { label: "Repository", href: "https://github.com/rhowardstone/organoid-protocol-atlas" },
-    ],
-    accent: "rust",
-    badge: "In progress",
-    image: {
-      src: "/shots/organoid-protocol-atlas.jpg",
-      alt: "Organoid Protocol Atlas: 582 papers turned into queryable, DOI-grounded protocol records",
-    },
-  },
-  {
     title: "AmpliconHunter / MHASS",
     eyebrow: "Bioinformatics research software",
     description:
@@ -83,6 +64,25 @@ export const featuredProjects: Project[] = [
     image: {
       src: "/shots/claude-code-scientist.jpg",
       alt: "A claude-code-scientist research session: staged skills and a three-reviewer peer-review pass",
+    },
+  },
+  {
+    title: "Organoid Protocol Atlas",
+    eyebrow: "Research experiment · retrospective",
+    description:
+      "An experiment in extracting reproducible organoid culture protocols from the open-access literature, and a measurement of exactly where the machines break.",
+    impact:
+      "6,725 papers ingested. A 12B local model grounds reagents reliably but hollows out on procedure reconstruction: 59% of stages came back empty. Ten gold protocols, extracted with a frontier model and independently fact-checked, cost ~1.4M tokens.",
+    stack: ["Python", "Local LLMs", "Frontier LLMs", "OpenAlex", "Europe PMC", "Biolink"],
+    links: [
+      { label: "What we learned", href: "https://organoid-protocol-atlas.onrender.com/" },
+      { label: "Repository", href: "https://github.com/rhowardstone/organoid-protocol-atlas" },
+    ],
+    accent: "rust",
+    badge: "Retrospective",
+    image: {
+      src: "/shots/organoid-protocol-atlas.jpg",
+      alt: "Organoid Protocol Atlas retrospective: where LLM extraction succeeds, where it fails, and what it costs",
     },
   },
 ];
