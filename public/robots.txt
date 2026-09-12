@@ -1,0 +1,35 @@
+# ryehowardstone.com
+#
+# This site had no robots.txt until 2026-09-12. A missing one is not silence -
+# it is consent, and it is how AwarioBot came to pull 6,322 pages off a sibling
+# site in seven hours after asking permission 102 times and being handed a 404
+# every time.
+#
+# Search engines are the point here: this is a portfolio and being findable is
+# the whole job.
+
+User-agent: *
+Allow: /
+
+# Commercial harvesters that resell the crawl. They send no readers, and this
+# and three other sites share one small box.
+User-agent: AwarioBot
+Disallow: /
+User-agent: BLEXBot
+Disallow: /
+User-agent: DataForSeoBot
+Disallow: /
+User-agent: SemrushBot
+Disallow: /
+User-agent: AhrefsBot
+Disallow: /
+User-agent: MJ12bot
+Disallow: /
+User-agent: DotBot
+Disallow: /
+
+# The contact form posts here. It is not a page, it has nothing to index, and a
+# crawler that finds it can only fail.
+Disallow: /api/
+
+Sitemap: https://ryehowardstone.com/sitemap-index.xml
