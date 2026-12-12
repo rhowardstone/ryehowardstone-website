@@ -21,7 +21,6 @@ export const featuredProjects: Project[] = [
     stack: ["Python", "SQLite/FTS5", "Datasette", "OCR", "NLP", "LLM workflows"],
     links: [
       { label: "epstein-data.com", href: "https://epstein-data.com/" },
-      { label: "CaseStack", href: "https://casestack.ryehowardstone.com/" },
       { label: "Data exports", href: "https://github.com/rhowardstone/Epstein-research-data" },
     ],
     accent: "green",
