@@ -17,7 +17,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
         <a href="#research">Research</a>
         <a href="#systems">Systems</a>
         <a href="#contact">Contact</a>
-        <a href="#book">Book a call</a>
       </nav>
     </header>
 
@@ -140,7 +139,7 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
       <div class="contact-intro">
         <p class="eyebrow">Contact</p>
         <h2>Interested in evidence systems, research software, or AI-assisted analysis?</h2>
-        <p class="dek">Send me a message. Prefer to talk? <a href="#book">Book a call</a> below.</p>
+        <p class="dek">Send me a message.</p>
         <div class="contact-links">
           <a href="https://github.com/rhowardstone" target="_blank" rel="noreferrer"><Github size={18} aria-hidden="true" /> GitHub</a>
           <a href="https://www.linkedin.com/in/rye-howard-stone-23aa64142/" target="_blank" rel="noreferrer"><Linkedin size={18} aria-hidden="true" /> LinkedIn</a>
@@ -178,23 +177,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
             <button type="button" class="send-another" id="send-another">Send another</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="book" class="section-block book-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Book a call</p>
-        <h2>Prefer to talk? Grab a 30-minute slot.</h2>
-      </div>
-      <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
-      <div
-        class="calendly-inline-widget"
-        data-url="https://calendly.com/rhowardstone/30min?hide_gdpr_banner=1&background_color=f7f3eb&text_color=171917&primary_color=1d6b56"
-        style="min-width:320px;height:680px;"
-      >
-        <noscript>
-          <a href="https://calendly.com/rhowardstone/30min" target="_blank" rel="noreferrer">Book a 30-minute call on Calendly</a>
-        </noscript>
       </div>
     </section>
   </main>
@@ -345,7 +327,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
       }
     })();
   </script>
-  <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
   <script is:inline>
     (() => {
       const form = document.querySelector(".contact-form");
@@ -684,6 +665,46 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     height: 226px;
   }
 
+  .card-terminal {
+    display: flex;
+    align-items: center;
+    height: 188px;
+    background: #171917;
+  }
+
+  .project-card.featured .card-terminal {
+    height: 226px;
+  }
+
+  .card-terminal pre {
+    margin: 0;
+    padding: 0 26px;
+    color: #e9e4d8;
+    font: 0.8rem/2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+  }
+
+  .card-terminal pre > span {
+    display: block;
+  }
+
+  .card-terminal .c {
+    color: #8a8f86;
+  }
+
+  .card-terminal .p {
+    color: #5fb593;
+  }
+
+  .featured-grid .project-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* With no screenshot, the corner ribbon sits over the eyebrow line. */
+  .project-card.wide .project-topline {
+    padding-right: 96px;
+  }
+
   .project-card::before {
     content: "";
     position: absolute;
@@ -744,6 +765,17 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
 
   .impact {
     font-weight: 700;
+  }
+
+  .project-card .notice {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--rust);
+    border-left: 5px solid var(--rust);
+    background: rgba(168, 78, 44, 0.08);
+    color: #5a2a17;
+    font-weight: 700;
+    line-height: 1.5;
   }
 
   .stack {
@@ -948,11 +980,6 @@ import { additionalProjects, featuredProjects, publications } from "../data/proj
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
-  }
-
-  .book-section .calendly-inline-widget {
-    border: 1px solid var(--line);
-    background: var(--paper);
   }
 
   .contact-form[hidden],

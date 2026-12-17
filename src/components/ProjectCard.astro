@@ -8,11 +8,16 @@ const { project, featured = false } = Astro.props as {
 };
 ---
 
-<article class:list={["project-card", "reveal", `accent-${project.accent}`, { featured }]}>
+<article class:list={["project-card", "reveal", `accent-${project.accent}`, { featured, wide: project.wide }]}>
   {project.badge && <span class="ribbon">{project.badge}</span>}
   {project.image && (
     <figure class="card-shot">
       <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
+    </figure>
+  )}
+  {!project.image && project.snippet && (
+    <figure class="card-shot card-terminal" aria-label={`${project.title} usage example`}>
+      <pre>{project.snippet.map((line) => line.startsWith("#") ? <span class="c">{line}</span> : <span><span class="p">$ </span>{line}</span>)}</pre>
     </figure>
   )}
   <div class="project-topline">
@@ -22,6 +27,7 @@ const { project, featured = false } = Astro.props as {
   <h3>{project.title}</h3>
   <p class="description">{project.description}</p>
   <p class="impact">{project.impact}</p>
+  {project.notice && <p class="notice" role="note">{project.notice}</p>}
   <div class="stack" aria-label={`Technology stack for ${project.title}`}>
     {project.stack.map((item) => <span>{item}</span>)}
   </div>

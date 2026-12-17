@@ -23,6 +23,5 @@ npm run preview  # preview the production build
 
 ## Deploy
 
-Static build published on Netlify (`netlify.toml`). Apex domain
-`ryehowardstone.com`; CaseStack lives at the `casestack.ryehowardstone.com`
-subdomain.
+Push to `main`: GitHub Actions builds the site and rsyncs it to the
+self-hosted Hetzner server (see `CLAUDE.md`). Netlify is no longer used.

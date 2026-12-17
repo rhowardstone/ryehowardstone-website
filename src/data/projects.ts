@@ -8,26 +8,30 @@ export type Project = {
   accent: "green" | "rust" | "blue" | "violet" | "ink";
   image?: { src: string; alt: string };
   badge?: string;
+  notice?: string;
+  /** Shell lines shown as a terminal panel when there is no screenshot. */
+  snippet?: string[];
+  /** Span the full row of the featured grid. */
+  wide?: boolean;
 };
 
 export const featuredProjects: Project[] = [
   {
-    title: "CaseStack / Epstein Data",
-    eyebrow: "Public-record evidence systems",
+    title: "CaseStack",
+    eyebrow: "Document intelligence platform",
     description:
-      "Searchable, entity-linked, citation-backed databases for massive public document dumps, built from OCR, redaction analysis, full-text search, image extraction, transcripts, and knowledge graphs.",
+      "Turns any document dump into a searchable evidence database: OCR, entity extraction, deduplication, SQLite full-text search, and a web interface with search, filtering, and AI Q&A.",
     impact:
-      "1.4M+ documents, 2.9M+ pages, 190+ reports, PII-redacted database releases, and a public interface used for investigation and verification.",
-    stack: ["Python", "SQLite/FTS5", "Datasette", "OCR", "NLP", "LLM workflows"],
-    links: [
-      { label: "epstein-data.com", href: "https://epstein-data.com/" },
-      { label: "Data exports", href: "https://github.com/rhowardstone/Epstein-research-data" },
-    ],
+      "Point it at a folder of PDFs and get back a searchable, citable database you can serve locally.",
+    stack: ["Python", "Docling/PyMuPDF", "spaCy", "SQLite/FTS5", "Datasette"],
+    links: [{ label: "Repository", href: "https://github.com/rhowardstone/casestack" }],
     accent: "green",
-    image: {
-      src: "/shots/epstein-data.jpg",
-      alt: "The epstein-data.com research database: plain-English AI search across ~1.4M DOJ documents",
-    },
+    snippet: [
+      "# point at a folder of PDFs, get a searchable database",
+      'casestack ingest ./my-documents --name "City Council FOIA"',
+      "casestack serve",
+      "casestack status",
+    ],
   },
   {
     title: "AmpliconHunter / MHASS",
@@ -82,6 +86,28 @@ export const featuredProjects: Project[] = [
     image: {
       src: "/shots/organoid-protocol-atlas.jpg",
       alt: "Organoid Protocol Atlas retrospective: where LLM extraction succeeds, where it fails, and what it costs",
+    },
+  },
+  {
+    title: "Epstein Data",
+    eyebrow: "Public-record research database · past work",
+    description:
+      "I built epstein-data.com: a searchable, entity-linked, citation-backed research database over the DOJ's Epstein file release, using OCR, redaction analysis, full-text search, image extraction, transcripts, and knowledge graphs.",
+    impact:
+      "At the time of my involvement: 1.4M+ documents, 2.9M+ pages, 190+ reports, and PII-redacted database releases.",
+    notice:
+      "No longer affiliated. epstein-data.com is now under new management. I am not associated with the site or its operators and am not responsible for its current content.",
+    stack: ["Python", "SQLite/FTS5", "Datasette", "OCR", "NLP", "LLM workflows"],
+    links: [
+      { label: "epstein-data.com (no longer affiliated)", href: "https://epstein-data.com/" },
+      { label: "Data exports (my archive)", href: "https://github.com/rhowardstone/Epstein-research-data" },
+    ],
+    accent: "ink",
+    badge: "Past project",
+    wide: true,
+    image: {
+      src: "/shots/epstein-data.jpg",
+      alt: "epstein-data.com as it appeared during my involvement: search across ~1.4M DOJ documents",
     },
   },
 ];
